@@ -1,348 +1,925 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Экономическая модель модернизации — ГУО «Гимназия № 192 г. Минска»</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Экономическая модель модернизации инженерной инфраструктуры ГУО «Гимназия № 192 г. Минска» (2026–2051 гг.)" />
+  <title>Экономическая модель модернизации — Гимназия № 192</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 22V14m8 8V10m8 12V16' stroke='%2310b981' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --navy: #0f172a;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --sky: #0369a1;
+      --sky-bg: #f0f9ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      min-height: 100vh;
     }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
+
+    .num {
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    /* Стилизация горизонтального скролла для финансовых таблиц */
-    .table-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
-    .table-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 4px;
+
+    /* Шапка и якорная навигация */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
+
+    .header-inner {
+      padding: 14px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .table-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
-    /* Закрепленный первый столбец */
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: var(--sky-bg);
+      color: var(--sky);
+      border: 1px solid #bae6fd;
+    }
+
+    h1 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 23px; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Основной контент */
+    main {
+      padding: 20px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Сетка KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi-card.highlight {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+    }
+
+    .kpi-card.highlight .kpi-label {
+      color: var(--emerald);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+
+    .kpi-card.highlight .kpi-value {
+      color: var(--emerald);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Секции */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      scroll-margin-top: 125px;
+    }
+
+    @media (min-width: 768px) {
+      .section-card { padding: 24px; }
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    @media (min-width: 768px) {
+      h2 { font-size: 21px; }
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Карточки параметров расчёта */
+    .params-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .params-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .params-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .param-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .param-box.green {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .param-title {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .param-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .param-box.green .param-main {
+      color: var(--emerald);
+    }
+
+    .param-note {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* Таблицы с горизонтальным скроллом для смартфонов */
+    .swipe-hint {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    /* Закреплённый левый столбец для 25-летних таблиц */
     .sticky-col {
       position: sticky;
       left: 0;
       z-index: 10;
+      background: var(--surface);
+      border-right: 1px solid var(--border-strong);
+      min-width: 210px;
+      max-width: 240px;
+      white-space: normal;
     }
-    .sticky-col-header {
-      position: sticky;
-      left: 0;
+
+    th.sticky-col {
       z-index: 20;
+      background: var(--surface-alt);
     }
-    /* Плавный переход вкладок */
-    .tab-panel {
-      animation: fadeIn 0.2s ease-in-out;
+
+    tr.row-alt .sticky-col,
+    tr.row-alt td {
+      background: #f8fafc;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    tr.row-highlight .sticky-col,
+    tr.row-highlight td {
+      background: var(--emerald-bg);
+      font-weight: 700;
     }
-    /* Кастомные ползунки для симулятора */
-    input[type="range"] {
-      accent-color: #0284c7;
+
+    tr.row-total .sticky-col,
+    tr.row-total td {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .group-row td {
+      background: var(--sky-bg);
+      color: var(--sky);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .subtotal-row td {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .col-total {
+      background: #f0f9ff !important;
+      font-weight: 700;
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .payback-col {
+      background: var(--emerald-bg) !important;
+    }
+
+    /* Статус-бейджи в смете */
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-ok { background: var(--emerald-bg); color: var(--emerald); }
+    .status-mid { background: var(--amber-bg); color: var(--amber); }
+    .status-est { background: #fff7ed; color: #c2410c; }
+
+    .pos { color: var(--emerald); font-weight: 600; }
+    .neg { color: var(--rose); }
+
+    .sub-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 22px 0 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 12px;
+      color: var(--text-subtle);
+      text-align: center;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-100 selection:text-sky-900">
+<body>
 
-  <!-- Верхняя навигационная панель -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
-              Инженерно-экономическая модель
-            </span>
-            <span class="text-xs text-slate-500 font-medium">BYN • Цены 2026 г.</span>
-          </div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tracking-tight">
-            Экономическая модель модернизации инженерной инфраструктуры
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            ГУО «Гимназия № 192 г. Минска» • Горизонт расчёта 2026–2051 гг. (25 лет) • Цены 2026 г.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="exportCsvBtn" onclick="exportActiveTabCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 transition shadow-sm cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            Скачать CSV (активный лист)
-          </button>
-        </div>
+  <!-- Верхняя панель с быстрыми переходами -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="badge-row">
+        <span class="badge">Секция: Математика</span>
+        <span>ГУО «Гимназия № 192 г. Минска» • Цены 2026 г. (BYN)</span>
       </div>
+      <h1>Экономическая модель модернизации инженерной инфраструктуры</h1>
+      <nav class="nav-links" aria-label="Разделы страницы">
+        <a href="#capex">1. Смета и CAPEX</a>
+        <a href="#base">2. Потоки (Базовый)</a>
+        <a href="#growth">3. Рост тарифов (+3,5%)</a>
+        <a href="#scenarios">4. Сравнение сценариев</a>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="container">
 
-    <!-- 4 KPI карточки -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <!-- KPI 1 -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-sky-300 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Инвестиционные затраты (CAPEX)</span>
-          <span class="p-2 rounded-lg bg-sky-50 text-sky-600">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-          </span>
+    <!-- 4 ключевых показателя -->
+    <section class="kpi-grid" aria-label="Ключевые показатели">
+      <div class="kpi-card">
+        <div class="kpi-label">Инвестиции (CAPEX)</div>
+        <div class="kpi-value num">1 031 318,27 BYN</div>
+        <div class="kpi-sub">Оборудование: 697 102,67 BYN (67,6%)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Чистая экономия (1-й год)</div>
+        <div class="kpi-value num">87 329,31 BYN</div>
+        <div class="kpi-sub">Валовая 101 329,31 − OPEX 14 000 BYN</div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Окупаемость (базовый сценарий)</div>
+        <div class="kpi-value num">11,81 лет</div>
+        <div class="kpi-sub">При фиксированных тарифах 2026 г.</div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Окупаемость (рост тарифов +3,5%)</div>
+        <div class="kpi-value num">10,02 лет</div>
+        <div class="kpi-sub">Выход в плюс в 2036 г. (10-й год)</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 1: СМЕТА И СТРУКТУРА CAPEX                                    -->
+    <!-- ===================================================================== -->
+    <section id="capex" class="section-card">
+      <div class="section-header">
+        <span class="section-tag">Раздел 1</span>
+        <h2>Смета оборудования и структура капитальных вложений (CAPEX)</h2>
+        <p class="section-desc">Спецификация 4 интеллектуальных подсистем (24 позиции) и расчёт полных инвестиционных затрат в ценах 2026 года.</p>
+      </div>
+
+      <div class="swipe-hint">
+        <span>Спецификация оборудования (К<sub>об</sub>)</span>
+        <span>← Листайте таблицу вбок →</span>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width: 820px;">
+          <thead>
+            <tr>
+              <th style="width: 44px;">№</th>
+              <th>Наименование</th>
+              <th>Производитель / Модель</th>
+              <th class="text-right">Цена, BYN</th>
+              <th class="text-right">Кол-во</th>
+              <th class="text-right">Стоимость, BYN</th>
+              <th class="text-center">Статус</th>
+            </tr>
+          </thead>
+          <tbody id="capexBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Сводная структура инвестиционных затрат (К<sub>нп</sub>)</h3>
+      <div class="table-wrap">
+        <table style="min-width: 600px;">
+          <thead>
+            <tr>
+              <th>Статья затрат</th>
+              <th>Методика расчёта</th>
+              <th class="text-right">Сумма, BYN</th>
+              <th class="text-right">Доля, %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Оборудование и материалы (К<sub>об</sub>)</td>
+              <td>Сумма по разделам 1–4 спецификации</td>
+              <td class="text-right num">697 102,67</td>
+              <td class="text-right num">67,59%</td>
+            </tr>
+            <tr>
+              <td>2. Строительно-монтажные работы (К<sub>смр</sub>)</td>
+              <td>33% от стоимости оборудования (К<sub>об</sub>)</td>
+              <td class="text-right num">230 043,88</td>
+              <td class="text-right num">22,31%</td>
+            </tr>
+            <tr>
+              <td>3. Прочие затраты (К<sub>проч</sub>)</td>
+              <td>Проектирование, обучение персонала, ПНР</td>
+              <td class="text-right num">30 000,00</td>
+              <td class="text-right num">2,91%</td>
+            </tr>
+            <tr>
+              <td>4. Непредвиденные расходы (К<sub>нр</sub>)</td>
+              <td>8% от (К<sub>об</sub> + К<sub>смр</sub>)</td>
+              <td class="text-right num">74 171,72</td>
+              <td class="text-right num">7,19%</td>
+            </tr>
+            <tr class="row-total">
+              <td>5. Итого инвестиций по проекту (К<sub>нп</sub>)</td>
+              <td>К<sub>об</sub> + К<sub>смр</sub> + К<sub>проч</sub> + К<sub>нр</sub></td>
+              <td class="text-right num">1 031 318,27</td>
+              <td class="text-right num">100,00%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 2: БАЗОВЫЕ ДЕНЕЖНЫЕ ПОТОКИ (БЕЗ РОСТА ТАРИФОВ)                -->
+    <!-- ===================================================================== -->
+    <section id="base" class="section-card">
+      <div class="section-header">
+        <span class="section-tag">Раздел 2</span>
+        <h2>Денежные потоки: базовый сценарий (тарифы 2026 г.)</h2>
+        <p class="section-desc">Расчёт на горизонт 25 лет (2026–2051 гг.) при комплексном внедрении LED+DALI диммирования по всему корпусу, рекуперации тепла и CO₂-регулирования.</p>
+      </div>
+
+      <div class="params-grid">
+        <div class="param-box">
+          <div class="param-title">Экономия электроэнергии</div>
+          <div class="param-main num">118 000 кВт·ч / год</div>
+          <div class="param-note num">× 0,48492 BYN = <b>57 220,56 BYN</b></div>
         </div>
-        <div class="mt-3 text-2xl font-bold text-slate-900 font-mono-num">1 031 318,27 BYN</div>
-        <div class="mt-1.5 text-xs text-slate-500 flex items-center justify-between">
-          <span>Оборудование: <strong class="text-slate-700 font-mono-num">697 102,67 BYN</strong></span>
-          <span class="text-sky-600 font-medium">67,6%</span>
+        <div class="param-box">
+          <div class="param-title">Экономия тепловой энергии</div>
+          <div class="param-main num">235,0 Гкал / год</div>
+          <div class="param-note num">× 187,6968 BYN = <b>44 108,75 BYN</b></div>
+        </div>
+        <div class="param-box">
+          <div class="param-title">Ежегодные OPEX и ставка r</div>
+          <div class="param-main num">OPEX: 14 000,00 BYN</div>
+          <div class="param-note num">Дисконтирование r = <b>9,75%</b></div>
+        </div>
+        <div class="param-box green">
+          <div class="param-title">Итог базового сценария</div>
+          <div class="param-main num">Окупаемость: 11,81 лет</div>
+          <div class="param-note num">ЧДП: 87 329,31 BYN/год • Плюс с 2038 г.</div>
         </div>
       </div>
 
-      <!-- KPI 2 -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-emerald-300 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Годовая экономия (1-й год)</span>
-          <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </span>
+      <div class="swipe-hint">
+        <span>Таблица потоков 2026–2051 гг. (BYN)</span>
+        <span>← Листайте годы вправо →</span>
+      </div>
+      <div class="table-wrap">
+        <table id="baseTable"></table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 3: РОСТ ТАРИФОВ И СРАВНЕНИЕ ВАРИАНТОВ                          -->
+    <!-- ===================================================================== -->
+    <section id="growth" class="section-card">
+      <div class="section-header">
+        <span class="section-tag">Раздел 3</span>
+        <h2>Сценарий с умеренным ростом тарифов (+3,5% в год)</h2>
+        <p class="section-desc">Учёт прогнозной индексации тарифов на энергоносители (+3,5%/год) и сервисных затрат OPEX (+3,0%/год).</p>
+      </div>
+
+      <div class="params-grid">
+        <div class="param-box">
+          <div class="param-title">Индексация параметров</div>
+          <div class="param-main num">Тарифы: +3,5% / год</div>
+          <div class="param-note num">Индексация OPEX: +3,0% / год</div>
         </div>
-        <div class="mt-3 text-2xl font-bold text-emerald-700 font-mono-num">51 195,95 BYN</div>
-        <div class="mt-1.5 text-xs text-slate-500">
-          45 000 кВт·ч + 156,5 Гкал (тарифы 2026 г.)
+        <div class="param-box green">
+          <div class="param-title">Простой срок окупаемости</div>
+          <div class="param-main num">10,02 лет (2036 г.)</div>
+          <div class="param-note">Полный возврат вложений за 10 лет</div>
+        </div>
+        <div class="param-box green">
+          <div class="param-title">Накопленный ЧДП к 2051 г.</div>
+          <div class="param-main num" id="growthCumCard">+2 529 371 BYN</div>
+          <div class="param-note">Чистый профицит за 25 лет</div>
+        </div>
+        <div class="param-box">
+          <div class="param-title">Дисконтированный NPV (9,75%)</div>
+          <div class="param-main num" id="growthNpvCard">+105 975 BYN</div>
+          <div class="param-note">Положительный NPV проекта</div>
         </div>
       </div>
 
-      <!-- KPI 3 -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-sky-300 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Чистая годовая экономия</span>
-          <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </span>
-        </div>
-        <div class="mt-3 text-2xl font-bold text-slate-900 font-mono-num">19 195,95 BYN/год</div>
-        <div class="mt-1.5 text-xs text-slate-500">
-          Базовый сценарий (при OPEX 32 000 BYN)
-        </div>
+      <div class="swipe-hint">
+        <span>Таблица потоков при росте тарифов +3,5%/год (BYN)</span>
+        <span>← Листайте годы вправо →</span>
+      </div>
+      <div class="table-wrap">
+        <table id="growthTable"></table>
       </div>
 
-      <!-- KPI 4 -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-amber-300 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Окупаемость (PBP)</span>
-          <span class="p-2 rounded-lg bg-amber-50 text-amber-600">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </span>
-        </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span class="text-2xl font-bold text-amber-700 font-mono-num">53,7 года</span>
-          <span class="text-xs text-slate-400">базовый</span>
-        </div>
-        <div class="mt-1.5 text-xs text-slate-600">
-          При росте тарифов +7%/год: <strong class="text-emerald-700 font-mono-num">17,3 года</strong>
+      <div id="scenarios" style="scroll-margin-top: 125px;">
+        <h3 class="sub-heading">Сводное сравнение сценариев окупаемости</h3>
+        <div class="table-wrap">
+          <table style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th>Сценарий расчёта</th>
+                <th>Условия и параметры</th>
+                <th class="text-right">CAPEX, BYN</th>
+                <th class="text-right">ЧДП (1-й год), BYN</th>
+                <th class="text-right">Рост тарифов</th>
+                <th class="text-right">Окупаемость</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>1. Базовый (тарифы 2026 г.)</td>
+                <td>Полный комплекс (свет, вентиляция, СКУД, BMS), OPEX 14 тыс.</td>
+                <td class="text-right num">1 031 318,27</td>
+                <td class="text-right num">87 329,31</td>
+                <td class="text-right num">0,0%</td>
+                <td class="text-right num pos">11,81 лет</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>2. Умеренный рост тарифов</td>
+                <td>Индексация энерготарифов +3,5%/год, OPEX +3,0%/год</td>
+                <td class="text-right num">1 031 318,27</td>
+                <td class="text-right num">87 329,31</td>
+                <td class="text-right num">3,5%</td>
+                <td class="text-right num pos">10,02 лет</td>
+              </tr>
+              <tr>
+                <td>3. Ускоренный рост тарифов</td>
+                <td>Индексация энерготарифов +7,0%/год, OPEX +3,0%/год</td>
+                <td class="text-right num">1 031 318,27</td>
+                <td class="text-right num">87 329,31</td>
+                <td class="text-right num">7,0%</td>
+                <td class="text-right num pos">8,74 лет</td>
+              </tr>
+              <tr>
+                <td>4. Только энергоэффективность</td>
+                <td>Выделение систем безопасности в отдельный бюджет школы</td>
+                <td class="text-right num">864 362,31</td>
+                <td class="text-right num">91 329,31</td>
+                <td class="text-right num">3,5%</td>
+                <td class="text-right num pos">8,22 лет</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Навигация по вкладкам (листам Excel) -->
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="border-b border-slate-200 bg-slate-50/70 px-4 pt-3 flex flex-wrap gap-2">
-        <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 border-sky-600 text-sky-700 bg-white transition cursor-pointer">
-          1. Смета и CAPEX
-        </button>
-        <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60 transition cursor-pointer">
-          2. Потоки (без роста тарифов)
-        </button>
-        <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60 transition cursor-pointer">
-          3. Рост тарифов и анализ 10 лет
-        </button>
-      </div>
+  </main>
 
-      <!-- ===================================================================== -->
-      <!-- ВКЛАДКА 1: СМЕТА И CAPEX                                              -->
-      <!-- ===================================================================== -->
-      <div id="tab1" class="tab-panel p-4 sm:p-6 space-y-6">
-        <!-- Панель фильтров и поиска -->
-        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div class="relative flex-1 min-w-[240px]">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input type="text" id="searchInput" oninput="renderCapexTable()" placeholder="Поиск по названию, производителю или модели..." class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
-          </div>
+  <footer>
+    <div class="container">
+      ГУО «Гимназия № 192 г. Минска» • Исследовательская работа «Модернизация инженерной инфраструктуры» • Минск, 2026
+    </div>
+  </footer>
 
-          <div class="flex flex-col sm:flex-row gap-3">
-            <select id="sectionFilter" onchange="renderCapexTable()" class="px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <option value="all">Все разделы (4 подсистемы)</option>
-              <option value="1">1. Умное освещение DALI/DALI-2</option>
-              <option value="2">2. Умная вентиляция CO₂</option>
-              <option value="3">3. Умная безопасность</option>
-              <option value="4">4. Центральная система BMS</option>
-            </select>
+  <script>
+    // Форматирование чисел: 1 031 318,27
+    function fmt(val, dec = 2) {
+      if (val === null || val === undefined || isNaN(val)) return "—";
+      const fixed = Number(val).toFixed(dec);
+      const parts = fixed.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      return dec > 0 ? parts.join(",") : parts[0];
+    }
 
-            <select id="statusFilter" onchange="renderCapexTable()" class="px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <option value="all">Все статусы проверки</option>
-              <option value="verified">Верифицировано / Подтверждено</option>
-              <option value="estimate">Требуется КП / Оценка</option>
-            </select>
-          </div>
-        </div>
+    // =========================================================================
+    // 1. ТАБЛИЦА СМЕТЫ ОБОРУДОВАНИЯ (24 позиции)
+    // =========================================================================
+    const equipment = [
+      { id: 1, sec: "1. Система умного освещения (DALI / DALI-2)", name: "LED-панель 600×600, 40 Вт, DALI-MIX", model: "Arlight DL-TITAN-S600x600-40W", price: 317.70, qty: 30, total: 9531.00, st: "ok", stText: "Верифицировано" },
+      { id: 2, sec: "1. Система умного освещения (DALI / DALI-2)", name: "Датчик присутствия, ИК+HF, DALI", model: "Arlight DALI-MS-LS-8M-IN", price: 623.64, qty: 120, total: 74836.80, st: "ok", stText: "Верифицировано" },
+      { id: 3, sec: "1. Система умного освещения (DALI / DALI-2)", name: "Датчик освещённости, DALI", model: "Arlight DALI-MSL-Lux-IN", price: 204.41, qty: 70, total: 14308.70, st: "est", stText: "Оценка" },
+      { id: 4, sec: "1. Система умного освещения (DALI / DALI-2)", name: "DALI-контроллер 64 канала, DIN", model: "HDL-MC64-DALI.431", price: 1000.00, qty: 140, total: 140000.00, st: "mid", stText: "Подтверждено" },
+      { id: 5, sec: "1. Система умного освещения (DALI / DALI-2)", name: "KNX-шлюз DALI, 16 групп", model: "Zennio ZIO-DALIBOX 4CH v2", price: 525.22, qty: 70, total: 36765.40, st: "ok", stText: "Верифицировано" },
+      { id: 6, sec: "1. Система умного освещения (DALI / DALI-2)", name: "Источник питания KNX 320 мА", model: "HDL-MBUS-PS01", price: 278.22, qty: 140, total: 38950.80, st: "ok", stText: "Верифицировано" },
 
-        <!-- Таблица спецификации оборудования -->
-        <div class="border border-slate-200 rounded-xl overflow-hidden">
-          <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse min-w-[960px]">
-              <thead>
-                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                  <th class="py-3.5 px-4 w-12">№</th>
-                  <th class="py-3.5 px-4">Наименование оборудования</th>
-                  <th class="py-3.5 px-4">Производитель</th>
-                  <th class="py-3.5 px-4">Модель / Артикул</th>
-                  <th class="py-3.5 px-4 text-right">Цена 2026, BYN</th>
-                  <th class="py-3.5 px-4 text-right">Кол-во</th>
-                  <th class="py-3.5 px-4 text-right">Стоимость 2026, BYN</th>
-                  <th class="py-3.5 px-4 text-center">Статус проверки</th>
-                </tr>
-              </thead>
-              <tbody id="capexTableBody" class="divide-y divide-slate-200 text-sm">
-                <!-- Заполняется через JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
+      { id: 7, sec: "2. Система умной вентиляции (CO₂ и рекуперация)", name: "Датчик CO₂/т/влажности, Modbus", model: "Honeywell C7232A1005", price: 1100.00, qty: 60, total: 66000.00, st: "mid", stText: "Подтверждено" },
+      { id: 8, sec: "2. Система умной вентиляции (CO₂ и рекуперация)", name: "CO₂ OEM-сенсор NDIR", model: "Senseair S8 LP (Швеция)", price: 107.82, qty: 60, total: 6469.20, st: "ok", stText: "Верифицировано" },
+      { id: 9, sec: "2. Система умной вентиляции (CO₂ и рекуперация)", name: "ПВУ с рекуперацией, до 800 м³/ч", model: "Midea HRV-D800(B) ERV", price: 2214.84, qty: 60, total: 132890.40, st: "est", stText: "Оценка" },
+      { id: 10, sec: "2. Система умной вентиляции (CO₂ и рекуперация)", name: "Контроллер вентиляции, CO₂-demand", model: "Arlight SMART-DALI-301", price: 511.02, qty: 60, total: 30661.20, st: "est", stText: "Оценка" },
 
-        <!-- Сводная таблица структуры CAPEX -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
-          <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-              <h3 class="font-bold text-slate-900 text-base">Сводная структура инвестиционных затрат (CAPEX)</h3>
-              <span class="text-xs font-medium text-slate-500">Методика расчёта Кнп</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-left">
-                <thead>
-                  <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50/50">
-                    <th class="py-3 px-5">Статья инвестиционных затрат</th>
-                    <th class="py-3 px-5">Формула / Обоснование</th>
-                    <th class="py-3 px-5 text-right">Сумма, BYN</th>
-                    <th class="py-3 px-5 text-right">Доля, %</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200">
-                  <tr>
-                    <td class="py-3 px-5 font-medium text-slate-900">1. Стоимость оборудования и материалов (К<sub>об</sub>)</td>
-                    <td class="py-3 px-5 text-slate-500 text-xs">Сумма по разделам 1–4</td>
-                    <td class="py-3 px-5 text-right font-mono-num font-medium">697 102,67</td>
-                    <td class="py-3 px-5 text-right font-mono-num text-slate-600">67,59%</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-5 font-medium text-slate-900">2. Строительно-монтажные работы (К<sub>смр</sub>)</td>
-                    <td class="py-3 px-5 text-slate-500 text-xs">33% от К<sub>об</sub></td>
-                    <td class="py-3 px-5 text-right font-mono-num font-medium">230 043,88</td>
-                    <td class="py-3 px-5 text-right font-mono-num text-slate-600">22,31%</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-5 font-medium text-slate-900">3. Прочие затраты (К<sub>проч</sub>)</td>
-                    <td class="py-3 px-5 text-slate-500 text-xs">Проект, обучение, ПНР</td>
-                    <td class="py-3 px-5 text-right font-mono-num font-medium">30 000,00</td>
-                    <td class="py-3 px-5 text-right font-mono-num text-slate-600">2,91%</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-5 font-medium text-slate-900">4. Непредвиденные расходы (К<sub>нр</sub>)</td>
-                    <td class="py-3 px-5 text-slate-500 text-xs">8% от (К<sub>об</sub> + К<sub>смр</sub>)</td>
-                    <td class="py-3 px-5 text-right font-mono-num font-medium">74 171,72</td>
-                    <td class="py-3 px-5 text-right font-mono-num text-slate-600">7,19%</td>
-                  </tr>
-                  <tr class="bg-sky-50/80 font-bold text-slate-900">
-                    <td class="py-3.5 px-5">5. ИНВЕСТИЦИОННЫЕ ЗАТРАТЫ ВСЕГО (К<sub>нп</sub>)</td>
-                    <td class="py-3.5 px-5 text-xs font-normal text-slate-600">К<sub>об</sub> + К<sub>смр</sub> + К<sub>проч</sub> + К<sub>нр</sub></td>
-                    <td class="py-3.5 px-5 text-right font-mono-num text-sky-800 text-base">1 031 318,27</td>
-                    <td class="py-3.5 px-5 text-right font-mono-num text-sky-800">100,00%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+      { id: 11, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "IP-камера купол 4 МП, PoE, ИИ", model: "Dahua DH-IPC-HDW2449T", price: 126.60, qty: 40, total: 5064.00, st: "ok", stText: "Верифицировано" },
+      { id: 12, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "IP-камера купол 4 МП, PoE, ИИ", model: "Tiandy TC-C38KS", price: 208.00, qty: 40, total: 8320.00, st: "mid", stText: "Подтверждено" },
+      { id: 13, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "NVR 16-канальный, PoE", model: "Dahua DHI-NVR4216-16P", price: 1095.46, qty: 20, total: 21909.20, st: "ok", stText: "Верифицировано" },
+      { id: 14, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "Считыватель СКУД (Mifare+BLE)", model: "ZKTeco ProID40 / FR1500", price: 252.67, qty: 20, total: 5053.40, st: "ok", stText: "Верифицировано" },
+      { id: 15, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "Контроллер СКУД 2 двери, TCP/IP", model: "ZKTeco C3-200 Pro", price: 640.00, qty: 120, total: 76800.00, st: "mid", stText: "Подтверждено" },
+      { id: 16, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "Датчик пожарный адресный", model: "Болид С2000-ИП", price: 55.36, qty: 80, total: 4428.80, st: "ok", stText: "Верифицировано" },
+      { id: 17, sec: "3. Система умной безопасности (CCTV + СКУД + АПС)", name: "Адресная пожарная панель", model: "Болид С2000М", price: 979.45, qty: 4, total: 3917.80, st: "ok", stText: "Верифицировано" },
 
-          <!-- Визуальная разбивка оборудования по подсистемам -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-4">
-            <div>
-              <h3 class="font-bold text-slate-900 text-base">Структура оборудования (К<sub>об</sub>)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Распределение 697 102,67 BYN по инженерным подсистемам</p>
-            </div>
-            <div class="space-y-3.5 text-xs">
-              <div>
-                <div class="flex justify-between font-medium mb-1">
-                  <span class="text-slate-700">1. Умное освещение DALI-2</span>
-                  <span class="font-mono-num font-semibold text-slate-900">314 392,70 BYN (45,1%)</span>
-                </div>
-                <div class="w-full bg-slate-200 rounded-full h-2">
-                  <div class="bg-sky-600 h-2 rounded-full" style="width: 45.1%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between font-medium mb-1">
-                  <span class="text-slate-700">2. Умная вентиляция CO₂</span>
-                  <span class="font-mono-num font-semibold text-slate-900">236 020,80 BYN (33,9%)</span>
-                </div>
-                <div class="w-full bg-slate-200 rounded-full h-2">
-                  <div class="bg-emerald-600 h-2 rounded-full" style="width: 33.9%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between font-medium mb-1">
-                  <span class="text-slate-700">3. Умная безопасность</span>
-                  <span class="font-mono-num font-semibold text-slate-900">125 493,20 BYN (18,0%)</span>
-                </div>
-                <div class="w-full bg-slate-200 rounded-full h-2">
-                  <div class="bg-amber-500 h-2 rounded-full" style="width: 18.0%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between font-medium mb-1">
-                  <span class="text-slate-700">4. Центральная система BMS</span>
-                  <span class="font-mono-num font-semibold text-slate-900">21 195,97 BYN (3,0%)</span>
-                </div>
-                <div class="w-full bg-slate-200 rounded-full h-2">
-                  <div class="bg-indigo-600 h-2 rounded-full" style="width: 3.0%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-slate-200 text-xs text-slate-500">
-              * Более 32% всего CAPEX формируют СМР, пусконаладка и резерв на непредвиденные расходы.
-            </div>
-          </div>
-        </div>
-      </div>
+      { id: 18, sec: "4. Центральная система управления зданием (BMS)", name: "BMS-шлюз IP/KNX/DALI", model: "HDL-MBUS/GW-IP.16", price: 562.12, qty: 8, total: 4496.96, st: "ok", stText: "Верифицировано" },
+      { id: 19, sec: "4. Центральная система управления зданием (BMS)", name: "Центральный BMS-контроллер", model: "Arlight SMART-DALI-301-13", price: 2413.15, qty: 1, total: 2413.15, st: "est", stText: "Оценка" },
+      { id: 20, sec: "4. Центральная система управления зданием (BMS)", name: "KNX IP-роутер", model: "HDL-M/KNX IP-Coupler", price: 411.65, qty: 8, total: 3293.20, st: "ok", stText: "Верифицировано" },
+      { id: 21, sec: "4. Центральная система управления зданием (BMS)", name: "Панель оператора 10\"", model: "HDL-MTS10L.433", price: 1561.45, qty: 2, total: 3122.90, st: "ok", stText: "Верифицировано" },
+      { id: 22, sec: "4. Центральная система управления зданием (BMS)", name: "ИБП 1000 ВА", model: "PowerCom KIN-1000AP RM", price: 468.44, qty: 8, total: 3747.52, st: "ok", stText: "Верифицировано" },
+      { id: 23, sec: "4. Центральная система управления зданием (BMS)", name: "PoE-коммутатор 16+2", model: "TP-Link TL-SG3218XP-M2", price: 525.22, qty: 4, total: 2100.88, st: "ok", stText: "Верифицировано" },
+      { id: 24, sec: "4. Центральная система управления зданием (BMS)", name: "Серверный шкаф 9U", model: "ЦМО ШРН-Э-9.500", price: 252.67, qty: 8, total: 2021.36, st: "ok", stText: "Верифицировано" }
+    ];
 
-      <!-- ===================================================================== -->
-      <!-- ВКЛАДКА 2: ПОТОКИ (БЕЗ РОСТА ТАРИФОВ)                                 -->
-      <!-- ===================================================================== -->
-      <div id="tab2" class="tab-panel hidden p-4 sm:p-6 space-y-6">
-        <!-- Блок исходных параметров -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-            <div class="text-xs text-slate-500">Экономия электроэнергии</div>
-            <div class="text-base font-bold text-slate-900 font-mono-num mt-0.5">45 000 кВт·ч / год</div>
-            <div class="text-xs text-emerald-700 mt-1 font-mono-num">Тариф 0,48492 BYN → <b>21 821,40 BYN</b></div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Тариф с 01.02.2026</div>
-          </div>
+    function buildCapexTable() {
+      const tbody = document.getElementById("capexBody");
+      let html = "";
+      let currentSec = "";
+      let secSum = 0;
 
-          <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-            <div class="text-xs text-slate-500">Экономия тепловой энергии</div>
-            <div class="text-base font-bold text-slate-900 font-mono-num mt-0.5">156,5 Гкал / год</div>
-            <div class="text-xs text-emerald-700 mt-1 font-mono-num">Тариф 187,6968 BYN → <b>29 374,55 BYN</b></div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Пост
+      equipment.forEach((item, index) => {
+        if (item.sec !== currentSec) {
+          if (currentSec !== "") {
+            html += `<tr class="subtotal-row">
+              <td colspan="5" class="text-right">Итого по разделу:</td>
+              <td class="text-right num">${fmt(secSum)}</td>
+              <td></td>
+            </tr>`;
+          }
+          currentSec = item.sec;
+          secSum = 0;
+          html += `<tr class="group-row"><td colspan="7">${currentSec}</td></tr>`;
+        }
+
+        secSum += item.total;
+        const badgeClass = item.st === "ok" ? "status-ok" : (item.st === "mid" ? "status-mid" : "status-est");
+
+        html += `<tr>
+          <td class="num">${item.id}</td>
+          <td><strong>${item.name}</strong></td>
+          <td style="color:#475569;">${item.model}</td>
+          <td class="text-right num">${fmt(item.price)}</td>
+          <td class="text-right num">${fmt(item.qty, 0)}</td>
+          <td class="text-right num"><strong>${fmt(item.total)}</strong></td>
+          <td class="text-center"><span class="status ${badgeClass}">${item.stText}</span></td>
+        </tr>`;
+
+        if (index === equipment.length - 1) {
+          html += `<tr class="subtotal-row">
+            <td colspan="5" class="text-right">Итого по разделу:</td>
+            <td class="text-right num">${fmt(secSum)}</td>
+            <td></td>
+          </tr>`;
+        }
+      });
+
+      html += `<tr class="row-total">
+        <td colspan="5" class="text-right">ИТОГО ОБОРУДОВАНИЕ И МАТЕРИАЛЫ (Коб):</td>
+        <td class="text-right num">697 102,67</td>
+        <td></td>
+      </tr>`;
+
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 2. РАСЧЁТ ДЕНЕЖНЫХ ПОТОКОВ (2026–2051 гг.)
+    // =========================================================================
+    function computeFlows(tariffGrowth, opexGrowth) {
+      const capex = 1031318.27;
+      const eeBase = 118000 * 0.48492;     // 57 220,56 BYN
+      const heatBase = 235.0 * 187.6968; // 44 108,75 BYN
+      const opexBase = 14000.00;
+      const discRate = 0.0975;
+
+      const rows = [];
+      let cumCF = 0;
+      let cumNPV = 0;
+      let paybackYear = null;
+
+      let sumCapex = 0, sumOpex = 0, sumEE = 0, sumHeat = 0, sumSav = 0, sumCF = 0, sumDCF = 0;
+
+      for (let t = 0; t <= 25; t++) {
+        const year = 2026 + t;
+        const c = t === 0 ? -capex : 0;
+        const o = t === 0 ? 0 : -opexBase * Math.pow(1 + opexGrowth, t - 1);
+        const ee = t === 0 ? 0 : eeBase * Math.pow(1 + tariffGrowth, t - 1);
+        const h = t === 0 ? 0 : heatBase * Math.pow(1 + tariffGrowth, t - 1);
+        const sav = ee + h;
+        const cf = c + o + sav;
+
+        cumCF += cf;
+        if (t > 0 && paybackYear === null && cumCF >= 0) {
+          paybackYear = year;
+        }
+
+        const df = 1 / Math.pow(1 + discRate, t);
+        const dcf = cf * df;
+        cumNPV += dcf;
+
+        sumCapex += c;
+        sumOpex += o;
+        sumEE += ee;
+        sumHeat += h;
+        sumSav += sav;
+        sumCF += cf;
+        sumDCF += dcf;
+
+        rows.push({ t, year, c, o, ee, h, sav, cf, cumCF, df, dcf, cumNPV });
+      }
+
+      return {
+        rows,
+        totals: { sumCapex, sumOpex, sumEE, sumHeat, sumSav, sumCF, cumCF, sumDCF, cumNPV },
+        paybackYear
+      };
+    }
+
+    function renderFlowTable(tableId, model) {
+      const table = document.getElementById(tableId);
+      const { rows, totals, paybackYear } = model;
+
+      let thead = `<thead><tr>
+        <th class="sticky-col">Показатель, BYN</th>
+        <th class="text-right col-total">Итого (25 лет)</th>`;
+
+      rows.forEach(r => {
+        const cls = r.year === paybackYear ? "payback-col" : "";
+        thead += `<th class="text-right ${cls}">${r.year}<br><span style="font-weight:400;font-size:10px;">t=${r.t}</span></th>`;
+      });
+      thead += `</tr></thead>`;
+
+      const lines = [
+        { key: "c", label: "1. Инвестиции (CAPEX)", tot: totals.sumCapex, dec: 2 },
+        { key: "o", label: "2. Экспл. затраты (OPEX)", tot: totals.sumOpex, dec: 2 },
+        { key: "ee", label: "3. Экономия электроэнергии", tot: totals.sumEE, dec: 2 },
+        { key: "h", label: "4. Экономия тепла", tot: totals.sumHeat, dec: 2 },
+        { key: "sav", label: "5. Валовая экономия всего", tot: totals.sumSav, dec: 2, alt: true },
+        { key: "cf", label: "6. Чистый денежный поток (ЧДП)", tot: totals.sumCF, dec: 2, bold: true },
+        { key: "cumCF", label: "7. ЧДП нарастающим итогом", tot: totals.cumCF, dec: 2, highlight: true },
+        { key: "df", label: "8. Коэф. дисконтирования (9,75%)", tot: null, dec: 4 },
+        { key: "dcf", label: "9. Дисконтированный ЧДП", tot: totals.sumDCF, dec: 2 },
+        { key: "cumNPV", label: "10. NPV нарастающим итогом", tot: totals.cumNPV, dec: 2, alt: true }
+      ];
+
+      let tbody = `<tbody>`;
+      lines.forEach(line => {
+        const rowCls = line.highlight ? "row-highlight" : (line.alt ? "row-alt" : "");
+        const fw = line.bold ? "font-weight:700;" : "";
+
+        tbody += `<tr class="${rowCls}">
+          <td class="sticky-col" style="${fw}">${line.label}</td>
+          <td class="text-right num col-total ${colorClass(line.tot, line.key)}">${line.tot === null ? "—" : fmt(line.tot, line.dec)}</td>`;
+
+        rows.forEach(r => {
+          const val = r[line.key];
+          const pCls = (line.key === "cumCF" && r.year === paybackYear) ? "payback-col" : "";
+          tbody += `<td class="text-right num ${pCls} ${colorClass(val, line.key)}" style="${fw}">${fmt(val, line.dec)}</td>`;
+        });
+
+        tbody += `</tr>`;
+      });
+      tbody += `</tbody>`;
+
+      table.innerHTML = thead + tbody;
+    }
+
+    function colorClass(val, key) {
+      if (val === null || key === "df") return "";
+      if (key === "cumCF" || key === "cumNPV" || key === "cf") {
+        if (val > 0.01) return "pos";
+        if (val < -0.01) return "neg";
+      }
+      return "";
+    }
+
+    // Запуск при загрузке страницы
+    document.addEventListener("DOMContentLoaded", () => {
+      buildCapexTable();
+
+      const baseModel = computeFlows(0, 0);
+      renderFlowTable("baseTable", baseModel);
+
+      const growthModel = computeFlows(0.035, 0.03);
+      renderFlowTable("growthTable", growthModel);
+
+      document.getElementById("growthCumCard").textContent = "+" + fmt(growthModel.totals.cumCF, 0) + " BYN";
+      document.getElementById("growthNpvCard").textContent = (growthModel.totals.cumNPV >= 0 ? "+" : "") + fmt(growthModel.totals.cumNPV, 0) + " BYN";
+    });
+  </script>
+</body>
+</html>
